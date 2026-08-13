@@ -90,10 +90,28 @@ npm run start:dev
 
 ## Variables de entorno
 
+La conexion admite dos formas. Si `DATABASE_URL` esta definida se usa esa y se
+ignoran las `DB_*` de conexion:
+
 ```
-PORT, DB_HOST, DB_PORT, DB_USERNAME, DB_PASSWORD, DB_DATABASE,
-DB_SCHEMA, DB_SYNCHRONIZE, DB_LOGGING, DB_SSL, FRONTEND_URL
+DATABASE_URL=postgresql://usuario:contrasenia@host:6543/postgres
 ```
 
-`DB_SYNCHRONIZE=false` siempre: el schema se crea con el script SQL.
-`FRONTEND_URL` es la URL de Vercel y controla el CORS.
+o bien, sueltas:
+
+```
+DB_HOST, DB_PORT, DB_USERNAME, DB_PASSWORD, DB_DATABASE
+```
+
+Y en ambos casos: `PORT`, `DB_SCHEMA`, `DB_SYNCHRONIZE`, `DB_LOGGING`, `DB_SSL`,
+`FRONTEND_URL`.
+
+- `DB_SYNCHRONIZE=false` siempre: el schema se crea con el script SQL.
+- `DB_SSL` solo se desactiva con el valor literal `false`; Supabase exige SSL.
+- `FRONTEND_URL` es la URL de Vercel y controla el CORS. Si esta vacia se acepta
+  cualquier origen (comodo en local, no en produccion).
+- `PORT` la inyecta Render: no hay que definirla ahi.
+
+Al arrancar, la aplicacion imprime a que host se esta conectando (sin la
+contrasenia). Si falta la configuracion falla de una con un mensaje explicito en
+lugar de intentar `localhost:5432` y morir con `ECONNREFUSED`.
